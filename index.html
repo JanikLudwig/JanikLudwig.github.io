@@ -52,23 +52,29 @@
   ::selection{background:rgba(23,99,95,.16)}
 
   header{
-    display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px 18px;
-    padding:22px 0 16px;border-bottom:1px solid var(--line);
+    display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;
+    padding:20px 0 14px;border-bottom:1px solid var(--line);
     font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:14px;
   }
-  header .brand{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
-  header .name{font-weight:500;color:var(--ink);text-decoration:none;padding:6px 0}
-  nav{display:flex;gap:22px;margin-left:auto}
+  header .name{font-weight:500;color:var(--ink);text-decoration:none;padding:6px 0;white-space:nowrap}
+  nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;margin-left:auto}
   nav a{color:var(--deep-teal);text-decoration:none;padding:6px 0}
   nav a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-  /* The manifesto tab: deliberately the most visible thing in the header. */
-  .tab-manifesto{
-    display:inline-block;padding:7px 14px;border:1px solid var(--deep-teal);border-radius:999px;
-    color:var(--deep-teal);font-weight:500;text-decoration:none;white-space:nowrap;
-    background:color-mix(in srgb,var(--deep-teal) 9%,transparent);
+  /* The manifesto comes first in the nav, set apart by weight and a teal rule under it. */
+  nav a.tab-manifesto{
+    color:var(--deep-teal);font-weight:500;white-space:nowrap;margin-right:10px;
+    text-decoration:underline;text-decoration-color:var(--deep-teal);
+    text-decoration-thickness:2px;text-underline-offset:7px;
   }
-  .tab-manifesto:hover{color:var(--paper);background:var(--deep-teal)}
-  .tab-manifesto[aria-current="page"]{color:var(--paper);background:var(--deep-teal)}
+  nav a.tab-manifesto:hover{
+    color:var(--accent);text-decoration-color:var(--accent);text-underline-offset:7px;
+  }
+  nav a.tab-manifesto[aria-current="page"]{color:var(--ink);text-decoration-color:var(--deep-teal)}
+  @media (max-width:700px){
+    header{gap:2px 18px}
+    nav{flex-basis:100%;margin-left:0;gap:4px 18px}
+    nav a.tab-manifesto{margin-right:4px}
+  }
   [hidden]{display:none !important}
   @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
 
@@ -153,7 +159,7 @@
     margin:0 0 14px;
   }
   .manifesto h1{font-size:clamp(40px,6.5vw,58px);letter-spacing:.01em;margin-bottom:12px}
-  .manifesto .subtitle{font-size:clamp(21px,3vw,24px);font-style:italic;color:var(--ink-soft);margin:0 0 34px;max-width:30em}
+  .manifesto .subtitle{font-size:clamp(20px,3vw,23px);line-height:1.4;color:var(--ink-soft);margin:0 0 34px;max-width:30em}
   .manifesto .contents{
     border-top:1px solid var(--line);border-bottom:1px solid var(--line);
     padding:18px 0;margin:0 0 8px;
@@ -207,11 +213,9 @@
 <div class="wrap">
 
   <header>
-    <div class="brand">
-      <a class="name" id="tab-home" href="#top">Janik Ludwig</a>
-      <a class="tab-manifesto" id="tab-manifesto" href="#apoptosis-labs">Apoptosis Labs &middot; Manifesto</a>
-    </div>
+    <a class="name" id="tab-home" href="#top">Janik Ludwig</a>
     <nav aria-label="Sections">
+      <a class="tab-manifesto" id="tab-manifesto" href="#apoptosis-labs">Apoptosis Labs</a>
       <a href="#research">Research</a>
       <a href="#work">Work</a>
       <a href="#contact">Contact</a>
@@ -221,7 +225,7 @@
 
   <main id="top">
     <h1>Janik Ludwig</h1>
-    <p class="affil">Master&rsquo;s student, LMU Munich &middot; Lickert/Theis lab, Helmholtz Munich</p>
+    <p class="affil">Master&rsquo;s student, LMU Munich | Lickert/Theis lab, Helmholtz Munich</p>
 
     <div class="intro">
       <div>
@@ -358,7 +362,7 @@
     <article class="manifesto" aria-labelledby="manifesto-title">
       <p class="kicker">Manifesto</p>
       <h1 id="manifesto-title" tabindex="-1">APOPTOSIS LABS</h1>
-      <p class="subtitle"><em>Building a biotechnology company that thinks, experiments and learns through AI.</em></p>
+      <p class="subtitle">Building a biotechnology company that thinks, experiments and learns through AI.</p>
 
       <nav class="contents" aria-label="Manifesto contents">
         <ol>
@@ -533,7 +537,7 @@
     if (showManifesto) {
       tab.setAttribute('aria-current', 'page');
       nameLink.removeAttribute('aria-current');
-      document.title = 'Apoptosis Labs — Manifesto · Janik Ludwig';
+      document.title = 'Apoptosis Labs manifesto | Janik Ludwig';
     } else {
       tab.removeAttribute('aria-current');
       nameLink.setAttribute('aria-current', 'page');

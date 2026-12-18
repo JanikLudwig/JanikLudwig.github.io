@@ -16,10 +16,10 @@
     --ink:#1d201f;
     --ink-soft:#3c423f;
     --muted:#6d736f;
-    --accent:#4f7670;
-    --clay:#b06a4a;
-    --line:#e0d7c6;
-    --line-soft:#eae2d2;
+    --accent:#3e7a72;
+    --deep-teal:#17635f;
+    --line:#d7e0da;
+    --line-soft:#e4ebe6;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -27,10 +27,10 @@
       --ink:#e4e2d9;
       --ink-soft:#c3c6bd;
       --muted:#92998f;
-      --accent:#93b8b0;
-      --clay:#d29a7c;
-      --line:#333936;
-      --line-soft:#272c2a;
+      --accent:#8fc7bc;
+      --deep-teal:#7fc9be;
+      --line:#2f3d3a;
+      --line-soft:#24302d;
     }
   }
   *{box-sizing:border-box}
@@ -47,9 +47,9 @@
     overflow-x:clip;
   }
   .wrap{max-width:920px;margin:0 auto;padding:0 clamp(22px,6vw,48px)}
-  a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+  a{color:var(--deep-teal);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
   a:hover{color:var(--accent)}
-  ::selection{background:rgba(79,118,112,.18)}
+  ::selection{background:rgba(23,99,95,.16)}
 
   header{
     display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px 18px;
@@ -59,16 +59,16 @@
   header .brand{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
   header .name{font-weight:500;color:var(--ink);text-decoration:none;padding:6px 0}
   nav{display:flex;gap:22px;margin-left:auto}
-  nav a{color:var(--muted);text-decoration:none;padding:6px 0}
-  nav a:hover{color:var(--ink)}
+  nav a{color:var(--deep-teal);text-decoration:none;padding:6px 0}
+  nav a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
   /* The manifesto tab: deliberately the most visible thing in the header. */
   .tab-manifesto{
-    display:inline-block;padding:7px 14px;border:1px solid var(--clay);border-radius:999px;
-    color:var(--clay);font-weight:500;text-decoration:none;white-space:nowrap;
-    background:color-mix(in srgb,var(--clay) 9%,transparent);
+    display:inline-block;padding:7px 14px;border:1px solid var(--deep-teal);border-radius:999px;
+    color:var(--deep-teal);font-weight:500;text-decoration:none;white-space:nowrap;
+    background:color-mix(in srgb,var(--deep-teal) 9%,transparent);
   }
-  .tab-manifesto:hover{color:var(--paper);background:var(--clay)}
-  .tab-manifesto[aria-current="page"]{color:var(--paper);background:var(--clay)}
+  .tab-manifesto:hover{color:var(--paper);background:var(--deep-teal)}
+  .tab-manifesto[aria-current="page"]{color:var(--paper);background:var(--deep-teal)}
   [hidden]{display:none !important}
   @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
 
@@ -93,7 +93,7 @@
     margin-top:10px;font-family:"IBM Plex Sans",system-ui,sans-serif;
     font-size:13px;line-height:1.55;color:var(--muted);
   }
-  figcaption .fig{color:var(--clay);font-weight:500}
+  figcaption .fig{color:var(--deep-teal);font-weight:500}
 
   section{margin-top:clamp(48px,7vw,72px)}
   h2{
@@ -126,8 +126,8 @@
     color:var(--muted);padding-top:5px;
   }
   .work h3{font-size:22px;font-weight:600;line-height:1.25;margin:0 0 4px}
-  .work h3 a{text-decoration:none}
-  .work h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .work h3 a{color:var(--ink);text-decoration:none}
+  .work h3 a:hover{color:var(--deep-teal);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
   .work p{margin:0;color:var(--ink-soft);font-size:19px;max-width:38em}
   @media (max-width:640px){
     .work li{grid-template-columns:1fr}
@@ -143,13 +143,13 @@
   .contact-list .k{width:150px;color:var(--muted);flex:none}
 
   .manifesto-link{margin-top:8px !important;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:14.5px !important}
-  .manifesto-link a{color:var(--clay);text-decoration-color:var(--clay)}
+  .manifesto-link a{color:var(--deep-teal);text-decoration-color:var(--deep-teal)}
   .manifesto-link a:hover{color:var(--accent)}
 
   /* Manifesto: same paper and type, set as a long-form document. */
   .manifesto{max-width:700px;margin:0 auto}
   .manifesto .kicker{
-    font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:13.5px;color:var(--clay);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:13.5px;color:var(--deep-teal);
     margin:0 0 14px;
   }
   .manifesto h1{font-size:clamp(40px,6.5vw,58px);letter-spacing:.01em;margin-bottom:12px}
@@ -167,10 +167,10 @@
   .manifesto .contents li{counter-increment:contents}
   .manifesto .contents li::before{
     content:counter(contents,decimal-leading-zero);
-    color:var(--clay);margin-right:12px;font-size:12.5px;
+    color:var(--deep-teal);margin-right:12px;font-size:12.5px;
   }
-  .manifesto .contents a{color:var(--ink-soft);text-decoration:none}
-  .manifesto .contents a:hover{color:var(--clay);text-decoration:underline;text-underline-offset:3px}
+  .manifesto .contents a{color:var(--deep-teal);text-decoration:none}
+  .manifesto .contents a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
   .manifesto section{margin-top:clamp(40px,6vw,56px);scroll-margin-top:24px}
   .manifesto h2{font-size:29px;margin-bottom:16px}
   .manifesto p{color:var(--ink-soft);margin:0 0 16px;font-size:20.5px}
@@ -179,7 +179,7 @@
   .manifesto h3:first-of-type{margin-top:4px}
   .manifesto .question{
     font-size:clamp(23px,3.4vw,27px);line-height:1.35;margin:22px 0;
-    padding-left:22px;border-left:2px solid var(--clay);color:var(--ink);
+    padding-left:22px;border-left:2px solid var(--deep-teal);color:var(--ink);
   }
   .manifesto ul{margin:0 0 18px;padding:0;list-style:none}
   .manifesto ul li{
@@ -187,7 +187,7 @@
     border-bottom:1px solid var(--line-soft);
   }
   .manifesto ul li:last-child{border-bottom:none}
-  .manifesto ul li::before{content:"—";position:absolute;left:0;color:var(--clay)}
+  .manifesto ul li::before{content:"—";position:absolute;left:0;color:var(--deep-teal)}
   .manifesto .mission-statement{font-size:clamp(24px,3.6vw,29px);line-height:1.35;margin:20px 0 22px}
   .manifesto .end-nav{
     margin-top:52px;padding-top:20px;border-top:1px solid var(--line);

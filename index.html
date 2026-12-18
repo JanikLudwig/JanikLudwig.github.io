@@ -20,6 +20,9 @@
     --deep-teal:#17635f;
     --line:#d7e0da;
     --line-soft:#e4ebe6;
+    --wash:rgba(23,99,95,.06);
+    --diagram-line:#bccbc2;
+    --diagram-accent-line:rgba(23,99,95,.45);
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -31,6 +34,9 @@
       --deep-teal:#7fc9be;
       --line:#2f3d3a;
       --line-soft:#24302d;
+      --wash:rgba(127,201,190,.075);
+      --diagram-line:#3b4a45;
+      --diagram-accent-line:rgba(127,201,190,.45);
     }
   }
   *{box-sizing:border-box}
@@ -195,6 +201,57 @@
   .manifesto ul li:last-child{border-bottom:none}
   .manifesto ul li::before{content:"—";position:absolute;left:0;color:var(--deep-teal)}
   .manifesto .mission-statement{font-size:clamp(24px,3.6vw,29px);line-height:1.35;margin:20px 0 22px}
+
+  /* Long-term system figure: a printed plate, not a software diagram. */
+  .system-figure{margin:clamp(36px,5vw,50px) 0 4px}
+  .system-diagram{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:clamp(24px,4vw,34px) 0 clamp(22px,4vw,30px);
+  }
+  .system-node{
+    border:1px solid var(--diagram-line);border-radius:2px;
+    padding:19px 24px 18px;text-align:center;
+  }
+  .system-node .node-title{
+    margin:0;color:var(--ink);font-size:23px;font-weight:600;line-height:1.25;letter-spacing:.01em;
+  }
+  .system-node .node-detail{
+    max-width:570px;margin:5px auto 0;color:var(--ink-soft);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:13.5px;line-height:1.6;
+  }
+  .system-node.engine{
+    background:var(--wash);border-color:var(--diagram-accent-line);
+    padding-top:23px;padding-bottom:22px;
+  }
+  .system-node.engine .node-title{font-size:25px}
+  .flow-arrow{
+    height:38px;display:flex;align-items:center;justify-content:center;color:var(--deep-teal);
+  }
+  .flow-arrow svg{display:block;overflow:visible}
+  .system-labs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .system-labs .system-node{padding-left:20px;padding-right:20px}
+  .system-partners{margin-top:16px}
+  .system-note{
+    display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px 34px;
+    margin-top:26px;padding-top:19px;border-top:1px solid var(--line-soft);
+  }
+  .system-note .node-title{
+    margin:0;color:var(--ink);font-size:21px;font-weight:600;line-height:1.3;
+  }
+  .system-note .node-detail{
+    margin:2px 0 0;color:var(--ink-soft);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:13.5px;line-height:1.6;
+  }
+  .system-figure figcaption{max-width:42em}
+  @media (max-width:600px){
+    .system-node{padding:17px 18px 16px}
+    .system-node .node-title{font-size:21px}
+    .system-node.engine .node-title{font-size:23px}
+    .system-labs{grid-template-columns:1fr;gap:12px}
+    .system-partners{margin-top:12px}
+    .system-note{grid-template-columns:1fr;gap:3px}
+  }
+
   .manifesto .end-nav{
     margin-top:52px;padding-top:20px;border-top:1px solid var(--line);
     font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:14.5px;
@@ -441,6 +498,76 @@
         <p>We are not committed to any particular architecture. We will develop proprietary models where they provide measurable advantages and use existing technologies wherever they are superior.</p>
         <p>Our advantage should come from the performance of the entire system, not from ownership of every individual component.</p>
       </section>
+
+      <figure class="system-figure" aria-labelledby="system-figure-caption">
+        <div class="system-diagram">
+          <div class="system-node">
+            <p class="node-title">Target discovery</p>
+            <p class="node-detail">GWAS, single-cell omics, literature, external hypotheses</p>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">
+            <svg width="18" height="38" viewBox="0 0 18 38" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M9 1v31M3.5 26.5 9 33l5.5-6.5" />
+            </svg>
+          </div>
+
+          <div class="system-node engine">
+            <p class="node-title">Scientific Intelligence Engine</p>
+            <p class="node-detail">Scientific reasoning, hypothesis management, uncertainty quantification, experiment selection and resource allocation</p>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">
+            <svg width="26" height="38" viewBox="0 0 26 38" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M8 1v31M2.5 26.5 8 33l5.5-6.5M18 37V6M12.5 11.5 18 5l5.5 6.5" />
+            </svg>
+          </div>
+
+          <div class="system-labs">
+            <div class="system-node">
+              <p class="node-title">Computational lab</p>
+              <p class="node-detail">MR, eQTLs, TWAS, GWAS, virtual cells, predictive models</p>
+            </div>
+            <div class="system-node">
+              <p class="node-title">Experimental lab</p>
+              <p class="node-detail">Automated assays, cellular models, functional validation</p>
+            </div>
+          </div>
+
+          <div class="system-node system-partners">
+            <p class="node-title">External experimental partners</p>
+            <p class="node-detail">CROs, animal studies, specialized assays</p>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">
+            <svg width="26" height="38" viewBox="0 0 26 38" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M8 1v31M2.5 26.5 8 33l5.5-6.5M18 37V6M12.5 11.5 18 5l5.5 6.5" />
+            </svg>
+          </div>
+
+          <div class="system-node">
+            <p class="node-title">Proprietary scientific memory</p>
+            <p class="node-detail">Experimental outcomes, failed hypotheses, assay performance, costs, timelines and historical decisions</p>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">
+            <svg width="18" height="38" viewBox="0 0 18 38" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M9 1v31M3.5 26.5 9 33l5.5-6.5" />
+            </svg>
+          </div>
+
+          <div class="system-node">
+            <p class="node-title">Validated therapeutic targets</p>
+            <p class="node-detail">Licensing, co-development, selective drug development</p>
+          </div>
+
+          <div class="system-note">
+            <p class="node-title">External software offering</p>
+            <p class="node-detail">A subset of internal capabilities made available to academia and commercial partners.</p>
+          </div>
+        </div>
+        <figcaption id="system-figure-caption"><span class="fig">Fig. 3.</span> The long-term Apoptosis Labs system. Target discovery feeds the Scientific Intelligence Engine, which directs computational and experimental work, including work with external partners. Results and decisions accumulate in proprietary scientific memory and support validated therapeutic targets; selected internal capabilities are also made available as software.</figcaption>
+      </figure>
 
       <section id="apoptosis-labs-laboratory">
         <h2>A laboratory that learns</h2>
